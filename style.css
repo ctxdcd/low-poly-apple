@@ -1,0 +1,74 @@
+/* Reset margin dan padding agar bersih */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Kita beri background gradasi gelap agar apel transparan terlihat menonjol */
+    background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: white;
+    overflow: hidden; /* Mencegah scroll */
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pengaturan khusus untuk komponen 3D */
+model-viewer {
+    width: 80vw;  /* Lebar 80% dari lebar layar */
+    height: 60vh; /* Tinggi 60% dari tinggi layar */
+    outline: none;
+    
+    /* KUNCI TRANSPARANSI */
+    background-color: transparent;
+    --poster-color: transparent;
+}
+
+/* Styling untuk teks */
+.text-content {
+    text-align: center;
+    margin-top: -20px; /* Menarik teks sedikit ke atas mendekati model */
+}
+
+.text-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.text-content p {
+    font-size: 1rem;
+    color: #95a5a6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Tambahkan ini di bagian paling bawah style.css */
+
+@media (max-width: 600px) {
+    model-viewer {
+        width: 95vw;  /* Di HP kita kasih ruang lebih lebar */
+        height: 50vh; /* Tingginya kurangi dikit biar gak menutupi teks */
+    }
+
+    .text-content h1 {
+        font-size: 1.8rem; /* Perkecil font di HP biar gak menabrak */
+    }
+
+    .text-content p {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+}
